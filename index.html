@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krimson Ink Tattoo Studio — Parafield Gardens, SA</title>
+<meta name="description" content="Krimson Ink Tattoo Studio, Shop 21/237 Martins Rd, Parafield Gardens SA. Custom tattoo work, flash, and cover-ups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Great+Vibes&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0a0909;
+    --charcoal:#171310;
+    --charcoal-2:#201a16;
+    --blood:#7d0f1a;
+    --crimson:#c81e3a;
+    --crimson-bright:#e2314a;
+    --bone:#ece4d3;
+    --bone-dim:#a89e8c;
+    --line: rgba(236,228,211,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:var(--bone);
+    font-family:'Jost', sans-serif;
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--crimson); color:var(--ink);}
+
+  h1,h2,h3{
+    font-family:'Cinzel', serif;
+    letter-spacing:0.04em;
+    font-weight:700;
+    color:var(--bone);
+  }
+  .script{
+    font-family:'Great Vibes', cursive;
+    color:var(--crimson-bright);
+    font-weight:400;
+    letter-spacing:0.02em;
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:0.35em;
+    font-size:0.72rem;
+    color:var(--crimson-bright);
+    font-weight:500;
+  }
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- drip divider signature element ---------- */
+  .drip{
+    display:block;
+    width:100%;
+    height:26px;
+    margin:22px 0 0;
+  }
+  .drip svg{width:100%; height:100%; display:block;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:linear-gradient(to bottom, rgba(10,9,9,0.92), rgba(10,9,9,0));
+    backdrop-filter: blur(2px);
+    padding:22px 0;
+    transition:padding .3s ease, background .3s ease;
+  }
+  header.scrolled{
+    padding:12px 0;
+    background:rgba(10,9,9,0.96);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    max-width:1180px; margin:0 auto; padding:0 32px;
+  }
+  .logo{
+    font-family:'Cinzel', serif;
+    font-weight:900;
+    font-size:1.25rem;
+    letter-spacing:0.12em;
+    color:var(--bone);
+  }
+  .logo span{color:var(--crimson-bright);}
+  .nav-links{
+    display:flex; gap:40px; align-items:center;
+    list-style:none;
+  }
+  .nav-links a{
+    font-size:0.85rem;
+    text-transform:uppercase;
+    letter-spacing:0.15em;
+    color:var(--bone-dim);
+    transition:color .25s ease;
+    padding-bottom:4px;
+    border-bottom:1px solid transparent;
+  }
+  .nav-links a:hover{color:var(--bone); border-color:var(--crimson);}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:13px 30px;
+    border:1px solid var(--crimson);
+    color:var(--bone);
+    text-transform:uppercase;
+    letter-spacing:0.18em;
+    font-size:0.75rem;
+    font-weight:500;
+    border-radius:2px;
+    position:relative;
+    overflow:hidden;
+    transition:color .3s ease, border-color .3s ease;
+  }
+  .btn::before{
+    content:"";
+    position:absolute; inset:0;
+    background:var(--crimson);
+    transform:translateX(-101%);
+    transition:transform .35s cubic-bezier(.65,0,.35,1);
+    z-index:-1;
+  }
+  .btn:hover::before{transform:translateX(0);}
+  .btn:hover{color:#fff;}
+  .btn-ghost{border-color:var(--line); color:var(--bone-dim);}
+  .btn-ghost::before{background:var(--bone); opacity:0.08;}
+  .btn-ghost:hover{color:var(--bone); border-color:var(--bone-dim);}
+  .btn-sm{padding:10px 22px; font-size:0.68rem;}
+
+  .nav-cta{display:flex; align-items:center; gap:18px;}
+  .burger{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .burger span{width:24px; height:2px; background:var(--bone);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:flex-end;
+    padding-bottom:90px;
+  }
+  .hero-bg{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(180deg, rgba(8,7,7,0.35) 0%, rgba(8,7,7,0.55) 45%, rgba(8,7,7,0.97) 96%),
+      linear-gradient(90deg, rgba(8,7,7,0.75) 0%, rgba(8,7,7,0.15) 55%);
+    background-size:cover;
+  }
+  .hero-bg img{
+    position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center;
+    filter:grayscale(0.15) contrast(1.08);
+    z-index:-1;
+  }
+  .hero-inner{position:relative; z-index:2; width:100%;}
+  .hero-eyebrow{margin-bottom:22px;}
+  .hero h1{
+    font-size:clamp(3.2rem, 8vw, 6.4rem);
+    line-height:0.96;
+    text-transform:uppercase;
+  }
+  .hero .script{
+    display:block;
+    font-size:clamp(2.2rem, 5vw, 3.6rem);
+    margin-top:6px;
+  }
+  .hero-sub{
+    max-width:480px;
+    margin-top:26px;
+    color:var(--bone-dim);
+    font-size:1rem;
+    font-weight:300;
+  }
+  .hero-actions{
+    display:flex; gap:18px; margin-top:40px; flex-wrap:wrap;
+  }
+  .scroll-cue{
+    position:absolute; bottom:28px; left:32px; z-index:2;
+    font-size:0.68rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--bone-dim);
+    display:flex; align-items:center; gap:12px;
+  }
+  .scroll-cue .line{width:36px; height:1px; background:var(--bone-dim);}
+
+  /* ---------- STATS STRIP ---------- */
+  .stats{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--charcoal);
+  }
+  .stats-inner{
+    display:flex; flex-wrap:wrap;
+    max-width:1180px; margin:0 auto;
+  }
+  .stat{
+    flex:1 1 200px;
+    padding:34px 32px;
+    text-align:center;
+    border-right:1px solid var(--line);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{
+    font-family:'Cinzel', serif; font-weight:700;
+    font-size:2.1rem; color:var(--crimson-bright);
+    display:block;
+  }
+  .stat .label{
+    font-size:0.72rem; text-transform:uppercase; letter-spacing:0.2em; color:var(--bone-dim);
+    margin-top:6px; display:block;
+  }
+
+  /* ---------- SECTION SHARED ---------- */
+  section{padding:130px 0;}
+  .section-head{max-width:640px; margin-bottom:64px;}
+  .section-head h2{font-size:clamp(2rem, 4vw, 2.9rem); margin-top:14px; text-transform:uppercase;}
+  .section-head p{color:var(--bone-dim); margin-top:20px; font-size:1.02rem; max-width:560px;}
+
+  /* ---------- ABOUT ---------- */
+  .about{background:var(--ink);}
+  .about-grid{
+    display:grid; grid-template-columns:0.85fr 1.15fr; gap:70px; align-items:center;
+  }
+  .about-frame{
+    position:relative;
+    border:1px solid var(--line);
+    padding:18px;
+  }
+  .about-frame::before{
+    content:"";
+    position:absolute; top:-10px; left:-10px; right:10px; bottom:10px;
+    border:1px solid var(--crimson);
+    z-index:-1;
+  }
+  .about-frame img{filter:grayscale(0.2) contrast(1.05);}
+  .about-text h3{
+    font-size:1rem; text-transform:uppercase; letter-spacing:0.1em;
+    color:var(--crimson-bright); margin-bottom:18px; font-weight:600;
+  }
+  .about-text p{color:var(--bone-dim); margin-bottom:22px; font-size:1rem;}
+  .about-text p strong{color:var(--bone); font-weight:500;}
+  .artist-row{
+    display:flex; flex-wrap:wrap; gap:12px; margin-top:28px;
+  }
+  .artist-chip{
+    border:1px solid var(--line);
+    padding:9px 18px;
+    font-size:0.78rem;
+    letter-spacing:0.05em;
+    color:var(--bone-dim);
+    border-radius:999px;
+  }
+  .info-list{margin-top:30px; display:flex; flex-direction:column; gap:14px;}
+  .info-list .row{display:flex; gap:14px; align-items:flex-start; font-size:0.92rem; color:var(--bone-dim);}
+  .info-list .row b{color:var(--bone); font-weight:500;}
+  .info-list svg{flex-shrink:0; margin-top:3px; color:var(--crimson-bright);}
+
+  /* ---------- WORKS ---------- */
+  .works{background:var(--charcoal);}
+  .works-grid{
+    columns:3 260px;
+    column-gap:22px;
+  }
+  .work-card{
+    position:relative;
+    margin-bottom:22px;
+    break-inside:avoid;
+    overflow:hidden;
+    border:1px solid var(--line);
+    cursor:pointer;
+  }
+  .work-card img{
+    width:100%; display:block;
+    transition:transform .6s cubic-bezier(.2,.7,.3,1), filter .5s ease;
+    filter:grayscale(0.05);
+  }
+  .work-card:hover img{transform:scale(1.06); filter:grayscale(0) contrast(1.05);}
+  .work-overlay{
+    position:absolute; inset:0;
+    background:linear-gradient(180deg, rgba(10,9,9,0) 45%, rgba(10,9,9,0.92) 100%);
+    display:flex; align-items:flex-end;
+    padding:20px;
+    opacity:0; transition:opacity .4s ease;
+  }
+  .work-card:hover .work-overlay{opacity:1;}
+  .work-overlay span{
+    font-family:'Cinzel', serif; font-size:0.78rem; letter-spacing:0.15em;
+    text-transform:uppercase; color:var(--bone);
+    border-bottom:1px solid var(--crimson);
+    padding-bottom:6px;
+  }
+  .works-cta{text-align:center; margin-top:56px;}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews{background:var(--ink); position:relative;}
+  .reviews-top{
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:30px;
+    margin-bottom:60px;
+  }
+  .rating-block{display:flex; align-items:center; gap:22px;}
+  .rating-num{
+    font-family:'Cinzel', serif; font-weight:700; font-size:3.4rem; color:var(--crimson-bright); line-height:1;
+  }
+  .stars{color:var(--crimson-bright); font-size:1.1rem; letter-spacing:3px;}
+  .rating-sub{color:var(--bone-dim); font-size:0.85rem; margin-top:6px;}
+
+  .review-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;
+  }
+  .review-card{
+    background:var(--charcoal);
+    border:1px solid var(--line);
+    padding:30px 28px;
+    position:relative;
+  }
+  .review-card::before{
+    content:"";
+    position:absolute; top:0; left:24px; right:24px; height:1px;
+    background:repeating-linear-gradient(90deg, var(--crimson) 0 6px, transparent 6px 12px);
+  }
+  .review-quote{
+    font-size:0.94rem; color:var(--bone-dim); margin-bottom:22px; min-height:70px;
+  }
+  .review-who{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    border-top:1px solid var(--line); padding-top:16px;
+  }
+  .review-name{font-size:0.9rem; color:var(--bone); font-weight:500;}
+  .review-meta{font-size:0.72rem; color:var(--bone-dim); margin-top:4px; letter-spacing:0.03em;}
+  .review-time{font-size:0.72rem; color:var(--bone-dim); text-align:right; white-space:nowrap;}
+
+  .reviews-cta{text-align:center; margin-top:60px;}
+
+  /* ---------- VISIT / CTA BAND ---------- */
+  .visit{
+    background:var(--charcoal-2);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    padding:110px 0;
+    text-align:center;
+  }
+  .visit h2{font-size:clamp(2rem,5vw,3.2rem); text-transform:uppercase;}
+  .visit p{color:var(--bone-dim); max-width:520px; margin:22px auto 40px; font-size:1rem;}
+  .visit-actions{display:flex; gap:18px; justify-content:center; flex-wrap:wrap;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink); padding:70px 0 30px;}
+  .footer-grid{
+    display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:50px;
+    padding-bottom:50px; border-bottom:1px solid var(--line);
+  }
+  .footer-logo{font-family:'Cinzel', serif; font-weight:900; font-size:1.4rem; letter-spacing:0.1em;}
+  .footer-logo span{color:var(--crimson-bright);}
+  .footer-tag{color:var(--bone-dim); margin-top:16px; font-size:0.9rem; max-width:280px;}
+  .footer-col h4{
+    font-size:0.72rem; text-transform:uppercase; letter-spacing:0.2em; color:var(--crimson-bright);
+    margin-bottom:20px; font-weight:500;
+  }
+  .footer-col a, .footer-col p{
+    display:block; color:var(--bone-dim); font-size:0.9rem; margin-bottom:12px;
+  }
+  .footer-col a:hover{color:var(--bone);}
+  .footer-bottom{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px;
+    padding-top:26px; font-size:0.78rem; color:var(--bone-dim);
+  }
+
+  @media (max-width: 900px){
+    .about-grid{grid-template-columns:1fr;}
+    .review-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr; gap:34px;}
+    .works-grid{columns:2 200px;}
+  }
+  @media (max-width: 640px){
+    .nav-links{display:none;}
+    .burger{display:flex;}
+    .stat{flex:1 1 50%;}
+    .review-grid{grid-template-columns:1fr;}
+    section{padding:80px 0;}
+    .works-grid{columns:1;}
+    .about-frame::before{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav>
+    <div class="logo">KRIMS<span>O</span>N INK</div>
+    <ul class="nav-links">
+      <li><a href="#about">Studio</a></li>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a class="btn btn-sm" href="https://www.instagram.com/krimsonink?igsh=cDAxcmExaGJ6ZWM3" target="_blank" rel="noopener">Book Now</a>
+      <button class="burger" aria-label="menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"><img src="images/J.jpg" alt="Custom black and grey back piece tattoo"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-eyebrow eyebrow">Parafield Gardens · South Australia</div>
+    <h1>Krimson Ink<span class="script">Tattoo Studio</span></h1>
+    <p class="hero-sub">Black &amp; grey realism, bold blackwork and custom flash, built one appointment at a time at Shop 21/237 Martins Rd. The walls are covered in proof — see it for yourself below.</p>
+    <div class="hero-actions">
+      <a class="btn" href="https://www.instagram.com/krimsonink?igsh=cDAxcmExaGJ6ZWM3" target="_blank" rel="noopener">Book Now on Instagram</a>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/place/Krimson+Ink,+21%2F237+Martins+Rd,+Parafield+Gardens+SA+5107,+Australia/@-34.7813131,138.6079741,17z/data=!4m9!1m2!2m1!1stattoo+shop+in+south,+Australia!3m5!1s0x6ab0b6d1c9309ed3:0x6fe2d465770abfe8!8m2!3d-34.7813131!4d138.6079741!16s%2Fg%2F11cm4146pg" target="_blank" rel="noopener">See Live Reviews</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="line"></span> Scroll</div>
+</section>
+
+<div class="stats">
+  <div class="wrap stats-inner">
+    <div class="stat"><span class="num">872</span><span class="label">Instagram Posts</span></div>
+    <div class="stat"><span class="num">4,298</span><span class="label">Instagram Followers</span></div>
+    <div class="stat"><span class="num">154</span><span class="label">Google Reviews</span></div>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-frame">
+      <img src="images/C.jpg" alt="Lion with crown tattoo, black and grey realism">
+    </div>
+    <div class="about-text">
+      <div class="eyebrow">The Studio</div>
+      <h2 style="margin-top:14px; margin-bottom:24px; font-size:2rem; text-transform:uppercase;">Ink with a heartbeat</h2>
+      <p>Krimson Ink Tattoo Studio works out of <strong>Shop 21/237 Martins Rd, Parafield Gardens SA 5107</strong>. The shop's own logo says it best — a heart, still bleeding, still working.</p>
+      <p>Follow <strong>@krimsonink</strong> on Instagram for the day-to-day: fresh flash sheets, finished sleeves and everything in between. The resident artists post their own work too, so it's worth following the whole crew.</p>
+      <h3 style="margin-top:6px;">Find the artists</h3>
+      <div class="artist-row">
+        <span class="artist-chip">@barbarellas_house_of_ink</span>
+        <span class="artist-chip">@markeastwoodtattoos</span>
+        <span class="artist-chip">@_pig_piss_</span>
+      </div>
+      <div class="info-list">
+        <div class="row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span><b>Shop 21/237 Martins Rd</b><br>Parafield Gardens SA 5107, Australia</span>
+        </div>
+        <div class="row">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="20" height="12" rx="2"/><path d="M16 3H8a2 2 0 0 0-2 2v4h12V5a2 2 0 0 0-2-2z"/></svg>
+          <span>Also on Facebook as <b>Krimson Ink</b></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="works" id="works">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Portfolio</div>
+      <h2>See the Works</h2>
+      <p>A cross-section of what's come off the machines lately — realism, horror, blackwork and everything the crew has been tattooing.</p>
+    </div>
+    <div class="works-grid">
+      <div class="work-card">
+        <img src="images/J.jpg" alt="Jurassic Park Back Piece tattoo, Krimson Ink Tattoo Studio" loading="lazy">
+        <div class="work-overlay"><span>Jurassic Park Back Piece</span></div>
+      </div>
+      <div class="work-card">
+        <img src="images/C.jpg" alt="Lion & Crown tattoo, Krimson Ink Tattoo Studio" loading="lazy">
+        <div class="work-overlay"><span>Lion & Crown</span></div>
+      </div>
+      <div class="work-card">
+        <img src="images/F.jpg" alt="Anubis Sleeve tattoo, Krimson Ink Tattoo Studio" loading="lazy">
+        <div class="work-overlay"><span>Anubis Sleeve</span></div>
+      </div>
+      <div class="work-card">
+        <img src="images/E.jpg" alt="Iris Back Piece tattoo, Krimson Ink Tattoo Studio" loading="lazy">
+        <div class="work-overlay"><span>Iris Back Piece</span></div>
+      </div>
+      <div class="work-card">
+        <img src="images/D.jpg" alt="Clown Portrait tattoo, Krimson Ink Tattoo Studio" loading="lazy">
+        <div class="work-overlay"><span>Clown Portrait</span></div>
+      </div>
+      <div class="work-card">
+        <img src="images/I.jpg" alt="Optical Illusion Sleeve tattoo, Krimson Ink Tattoo Studio" loading="lazy">
+        <div class="work-overlay"><span>Optical Illusion Sleeve</span></div>
+      </div>
+      <div class="work-card">
+        <img src="images/H.jpg" alt="Unicorn & Lightning tattoo, Krimson Ink Tattoo Studio" loading="lazy">
+        <div class="work-overlay"><span>Unicorn & Lightning</span></div>
+      </div>
+      <div class="work-card">
+        <img src="images/G.jpg" alt="Crown of Thorns tattoo, Krimson Ink Tattoo Studio" loading="lazy">
+        <div class="work-overlay"><span>Crown of Thorns</span></div>
+      </div>
+      <div class="work-card">
+        <img src="images/B.jpg" alt="Joker & Dice tattoo, Krimson Ink Tattoo Studio" loading="lazy">
+        <div class="work-overlay"><span>Joker & Dice</span></div>
+      </div>
+    </div>
+    <div class="works-cta">
+      <a class="btn btn-ghost" href="https://www.instagram.com/krimsonink?igsh=cDAxcmExaGJ6ZWM3" target="_blank" rel="noopener">See More on Instagram</a>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="reviews-top">
+      <div>
+        <div class="eyebrow">Word on the street</div>
+        <h2 style="margin-top:14px; font-size:clamp(2rem,4vw,2.9rem); text-transform:uppercase;">What Google Says</h2>
+      </div>
+      <div class="rating-block">
+        <div>
+          <div class="rating-num">154</div>
+          <div class="rating-sub">reviews on Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-quote">&ldquo;I got my first tattoo done by 'Casey' yesterday, and I absolutely love it. She did an amazing job.&rdquo;</div>
+        <div class="review-who">
+          <div>
+            <div class="review-name">Bimsara Jayaweera</div>
+            <div class="review-meta">Local Guide · 22 reviews · 22 photos</div>
+          </div>
+          <div class="review-time">5 months ago</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">&ldquo;Absolutely amazing they were so good I've never had shading done before and the lady who done my leg was so nice and polite. They aren't that expensive either, their pricing is really good. Highly recommend, this is definitely my new tattoo place.&rdquo;</div>
+        <div class="review-who">
+          <div>
+            <div class="review-name">Keysha</div>
+            <div class="review-meta">6 reviews</div>
+          </div>
+          <div class="review-time">3 months ago</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">&ldquo;Very satisfied with the cover up. Was booked in for 2 hours but didn't take as long. Tattoo artist was a great guy sharing stories and making the time fly without stopping. Will definitely be coming back. Thanks again Nate.&rdquo;</div>
+        <div class="review-who">
+          <div>
+            <div class="review-name">Jayson Olanio</div>
+            <div class="review-meta">Local Guide · 61 reviews · 217 photos</div>
+          </div>
+          <div class="review-time">4 years ago</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">&ldquo;Absolutely love my tattoo, thanks so much Dazz.&rdquo;</div>
+        <div class="review-who">
+          <div>
+            <div class="review-name">chrystall carter</div>
+            <div class="review-meta">Local Guide · 38 reviews · 12 photos</div>
+          </div>
+          <div class="review-time">3 weeks ago</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">&ldquo;I would like to thank you for your time and effort on both mine and my friend's first tattoo. The artist Dazz was an amazing guy, made me feel so comfortable, his work was amazing, I got exactly what I asked for.&rdquo;</div>
+        <div class="review-who">
+          <div>
+            <div class="review-name">Ilhama Sharifi</div>
+            <div class="review-meta">5 reviews · 1 photo</div>
+          </div>
+          <div class="review-time">11 months ago</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">&ldquo;Very friendly, fast, efficient and skilled. Love my new tatt, can't wait to come back.&rdquo;</div>
+        <div class="review-who">
+          <div>
+            <div class="review-name">Tamar Smith</div>
+            <div class="review-meta">3 reviews · 3 photos</div>
+          </div>
+          <div class="review-time">a year ago</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">&ldquo;The flash days are fun. Book an early timeslot though, as flash days always seem to run late. I've had 3 tattoos done here — all 3 have healed well and are cute as hell!&rdquo;</div>
+        <div class="review-who">
+          <div>
+            <div class="review-name">Peachy Keen</div>
+            <div class="review-meta">Local Guide · 50 reviews</div>
+          </div>
+          <div class="review-time">a year ago</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">&ldquo;Had the best tattoo ever. Nate is a very good tattoo artist and is very nice and friendly. If you're looking for your first or new tattoo, this is the place.&rdquo;</div>
+        <div class="review-who">
+          <div>
+            <div class="review-name">Vishal Nayyar</div>
+            <div class="review-meta">Local Guide · 152 reviews · 72 photos</div>
+          </div>
+          <div class="review-time">3 years ago</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">&ldquo;Awesome shop, great artists. Barb is a true legend, I've been going there 6 years and wouldn't go anywhere else.&rdquo;</div>
+        <div class="review-who">
+          <div>
+            <div class="review-name">Deanne Brouwer</div>
+            <div class="review-meta">7 reviews · 2 photos</div>
+          </div>
+          <div class="review-time">4 years ago</div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-cta">
+      <a class="btn" href="https://www.google.com/maps/place/Krimson+Ink,+21%2F237+Martins+Rd,+Parafield+Gardens+SA+5107,+Australia/@-34.7813131,138.6079741,17z/data=!4m9!1m2!2m1!1stattoo+shop+in+south,+Australia!3m5!1s0x6ab0b6d1c9309ed3:0x6fe2d465770abfe8!8m2!3d-34.7813131!4d138.6079741!16s%2Fg%2F11cm4146pg" target="_blank" rel="noopener">See Live Reviews on Google</a>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="eyebrow">Ready when you are</div>
+    <h2 style="margin-top:14px;">Your Skin, Their Craft</h2>
+    <p>Message the studio directly on Instagram to lock in a slot, or check the live reviews before you commit.</p>
+    <div class="visit-actions">
+      <a class="btn" href="https://www.instagram.com/krimsonink?igsh=cDAxcmExaGJ6ZWM3" target="_blank" rel="noopener">Book Now on Instagram</a>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/place/Krimson+Ink,+21%2F237+Martins+Rd,+Parafield+Gardens+SA+5107,+Australia/@-34.7813131,138.6079741,17z/data=!4m9!1m2!2m1!1stattoo+shop+in+south,+Australia!3m5!1s0x6ab0b6d1c9309ed3:0x6fe2d465770abfe8!8m2!3d-34.7813131!4d138.6079741!16s%2Fg%2F11cm4146pg" target="_blank" rel="noopener">Find Us on Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">KRIMS<span>O</span>N INK</div>
+        <p class="footer-tag">Tattoo studio in Parafield Gardens, South Australia. Custom work, flash, and cover-ups.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <p>Shop 21/237 Martins Rd</p>
+        <p>Parafield Gardens SA 5107</p>
+        <p>Australia</p>
+      </div>
+      <div class="footer-col">
+        <h4>Follow</h4>
+        <a href="https://www.instagram.com/krimsonink?igsh=cDAxcmExaGJ6ZWM3" target="_blank" rel="noopener">@krimsonink on Instagram</a>
+        <a href="https://www.google.com/maps/place/Krimson+Ink,+21%2F237+Martins+Rd,+Parafield+Gardens+SA+5107,+Australia/@-34.7813131,138.6079741,17z/data=!4m9!1m2!2m1!1stattoo+shop+in+south,+Australia!3m5!1s0x6ab0b6d1c9309ed3:0x6fe2d465770abfe8!8m2!3d-34.7813131!4d138.6079741!16s%2Fg%2F11cm4146pg" target="_blank" rel="noopener">Krimson Ink on Google Maps</a>
+        <p>Krimson Ink on Facebook</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Krimson Ink Tattoo Studio.</span>
+      <span>Shop 21/237 Martins Rd, Parafield Gardens SA 5107</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    if(window.scrollY > 40){ header.classList.add('scrolled'); }
+    else{ header.classList.remove('scrolled'); }
+  });
+</script>
+
+</body>
+</html>
